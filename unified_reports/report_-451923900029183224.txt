@@ -1,0 +1,91 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: CCC[NH2+][C@@H]1COC[C@H]1C(=O)NCc1cscc1C
+Molecular Weight: 283.42 g/mol
+logP (Descriptor): 0.66
+H-Bond Donors: 2
+H-Bond Acceptors: 3
+Rotatable Bonds: 6
+
+🔎 Key structural insights
+--------------------------------------------------------------------------------
+- Aromatic rings → increase SR-MMP response
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      :   0.6611 ~ Low        (Lipophilicity: 0.66)
+qed       :   0.8057 ~ High       (Drug-likeness: 0.81)
+SAS       :   4.5920 ~ Moderate   (Complexity: 4.59)
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🟢 NR-ER               :  2.32% ~ LOW       
+🟢 SR-ARE              :  1.34% ~ LOW       
+🟢 NR-AhR              :  0.23% ~ LOW       
+🟢 SR-p53              :  0.04% ~ LOW       
+🟢 SR-MMP              :  0.01% ~ LOW       
+🟢 NR-AR               :  0.00% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-ER-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 SR-ATAD5            :  0.00% ~ LOW       
+🟢 SR-HSE              :  0.00% ~ LOW       
+🟢 NR-Aromatase        :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 98.02%
+
+Confidence is based on:
+- prediction margin from decision boundary (avg |p-0.5|×2 across endpoints) → 99.34%
+- model agreement (LightGBM vs XGBoost; 12 endpoints) → 94.94%
+   High-Risk Endpoints: 0/12
+   Critical Endpoints: 0/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ APPROVED - Low toxicity risk, proceed normally
+
+🧬 BIOLOGICAL INTERPRETATION
+--------------------------------------------------------------------------------
+- Strong activation of SR-MMP indicates mitochondrial toxicity
+- Elevated SR-ARE suggests oxidative stress response
+- Combined activation suggests high cellular damage potential
+
+🧠 EXPLANATION (SHAP / XAI)
+--------------------------------------------------------------------------------
+This report can include SHAP (TreeSHAP) explanations when you run with --explain.
+- For Tox21 LightGBM models, SHAP contributions are shown in RAW units (log-odds).
+  Positive contribution = increases toxicity probability; negative = decreases.
+- For ZINC XGBoost regression models, SHAP contributions sum to the predicted value.
+- Output files (CSV + plots) are written under: processed/xai_outputs/
+
+XAI output directory: data\processed\xai_outputs\unified_451923900029183224
+
+Top drivers (ZINC properties):
+- logP: High lipophilicity increases membrane interaction → higher toxicity risk (value=0.6611)
+- QED: Low drug-likeness indicates poor pharmacological suitability (value=0.8057)
+- SAS: Moderate complexity, synthesis feasible but not trivial (value=4.592)
+
+Top drivers (Tox21 endpoints):
+- NR-AR: ECFP4_1923 (decreases 0.94), ECFP4_1696 (decreases 0.728), RDKitDesc_18 (increases 0.681)
+- NR-AhR: RDKitDesc_08 (decreases 1.34), RDKitDesc_11 (decreases 0.713), ECFP4_0672 (increases 0.676)
+- NR-AR-LBD: ECFP4_1391 (decreases 1.44), Scalar_SAS (increases 1.04), RDKitDesc_08 (increases 0.974)
+- NR-ER: ECFP4_1975 (increases 0.523), ECFP4_1923 (decreases 0.493), ECFP4_0197 (increases 0.42)
+- NR-ER-LBD: ECFP4_1226 (decreases 0.94), MACCS_104 (decreases 0.865), RDKitDesc_00 (increases 0.837)
+- NR-PPAR-gamma: MACCS_082 (decreases 1.5), RDKitDesc_00 (increases 1.01), MACCS_097 (decreases 0.986)
+- SR-ARE: ECFP4_1216 (increases 1.37), ECFP4_1689 (decreases 0.991), RDKitDesc_08 (decreases 0.813)
+- SR-ATAD5: Scalar_QED (decreases 1.69), RDKitDesc_00 (increases 1.43), MACCS_082 (decreases 0.927)
+- SR-HSE: ECFP4_1689 (decreases 2.17), Scalar_QED (decreases 1.03), Scalar_SAS (increases 0.873)
+- SR-MMP: RDKitDesc_08 (decreases 1.62), Scalar_QED (decreases 0.795), ECFP4_1689 (decreases 0.539)
+- SR-p53: ECFP4_0545 (increases 2.33), ECFP4_0197 (decreases 1.97), Scalar_QED (decreases 0.792)
+- NR-Aromatase: RDKitDesc_08 (decreases 1.29), ECFP4_1689 (decreases 0.794), MACCS_095 (decreases 0.776)
+
+================================================================================

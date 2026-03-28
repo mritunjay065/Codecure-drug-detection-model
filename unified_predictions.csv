@@ -1,0 +1,7 @@
+SMILES,Overall_Risk,High_Risk_Endpoints,Confidence,logP,QED,SAS
+"COc1ccc([C@H]2CC(c3ccccc3O)=NN2)cc1
+",LOW,1,0.9061,2.6853,0.6093,5.486
+"CSc1cccc(NC(=O)CCn2nnc3cc(S(=O)(=O)N(C)C)ccc32)c1
+",LOW,0,0.9791,2.3261,0.4721,5.9029
+"CCCOCC(=O)[C@H]1CCc2ccccc2C1
+",LOW,0,0.9631,2.7231,0.7171,5.4157

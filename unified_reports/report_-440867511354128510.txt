@@ -1,0 +1,117 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: CCC[NH2+][C@@H]1COC[C@H]1C(=O)NCc1cscc1C
+Molecular Weight: 283.42 g/mol
+logP (Descriptor): 0.66
+H-Bond Donors: 2
+H-Bond Acceptors: 3
+Rotatable Bonds: 6
+
+🔎 Key structural insights
+--------------------------------------------------------------------------------
+- Heteroaromatic ring (thiophene-like) present → mild structural complexity
+- No strong toxicophores (e.g., nitro, azo, polyaromatic systems) detected
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      :   0.6611 ~ Low        (Lipophilicity: 0.66)
+qed       :   0.8057 ~ High       (Drug-likeness: 0.81)
+SAS       :   4.5920 ~ Moderate   (Complexity: 4.59)
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🟢 NR-ER               :  2.32% ~ LOW       
+🟢 SR-ARE              :  1.34% ~ LOW       
+🟢 NR-AhR              :  0.23% ~ LOW       
+🟢 SR-p53              :  0.04% ~ LOW       
+🟢 SR-MMP              :  0.01% ~ LOW       
+🟢 NR-AR               :  0.00% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-ER-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 SR-ATAD5            :  0.00% ~ LOW       
+🟢 SR-HSE              :  0.00% ~ LOW       
+🟢 NR-Aromatase        :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 94.74%
+
+Confidence is based on:
+- prediction margin from decision boundary (avg |p-0.5|×2 across endpoints) → 99.34%
+- model agreement (LightGBM vs XGBoost; 12 endpoints) → 94.94%
+- deep model cross-check agreement (LightGBM vs ChemBERTa/MPNN ensemble; 12 endpoints) → 75.97%
+   High-Risk Endpoints: 0/12
+   Critical Endpoints: 0/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ LOW RISK - Suitable for further investigation (model-predicted)
+
+🧪 DEEP MODEL CROSS-CHECK (ChemBERTa / MPNN)
+--------------------------------------------------------------------------------
+ChemBERTa (multitask):
+  NR-AR: 0.234
+  SR-MMP: 0.284
+  SR-ARE: 0.293
+  SR-p53: 0.203
+  Top Endpoint: NR-ER (0.331)
+MPNN (multitask):
+  NR-AR: 0.438
+  SR-MMP: 0.078
+  SR-ARE: 0.324
+  SR-p53: 0.276
+  Top Endpoint: NR-AR (0.438)
+
+🧬 BIOLOGICAL INTERPRETATION
+--------------------------------------------------------------------------------
+- SR-MMP not strongly activated → no mitochondrial-toxicity stress signal at this model’s thresholds
+- SR-ARE not strongly activated → no oxidative-stress response signal at this model’s thresholds
+- No combined mitochondrial + oxidative stress activation pattern detected
+
+🧠 EXPLANATION (SHAP / XAI)
+--------------------------------------------------------------------------------
+This report can include SHAP (TreeSHAP) explanations when you run with --explain.
+- For Tox21 LightGBM models, SHAP contributions are shown in RAW units (log-odds).
+  Positive contribution = increases toxicity probability; negative = decreases.
+- For ZINC XGBoost regression models, SHAP contributions sum to the predicted value.
+- Output files (CSV + plots) are written under: processed/xai_outputs/
+
+XAI output directory: data\processed\xai_outputs\unified_8427992999209429102
+
+Top drivers (ZINC properties):
+- logP: Low lipophilicity generally reduces nonspecific membrane disruption risk (value=0.6611)
+- QED: High drug-likeness indicates favorable physicochemical balance (value=0.8057)
+- SAS: Moderate synthesis complexity; feasible but may require optimization (value=4.5920)
+
+Key drivers (interpreted):
+- Lack of strong toxic substructures reduces predicted risk
+- Low lipophilicity reduces nonspecific membrane interaction
+- Balanced physicochemical profile supports low predicted toxicity
+
+Top drivers (Tox21 endpoints):
+- NR-AR: ECFP4_1923 (decreases 0.94), ECFP4_1696 (decreases 0.728), RDKitDesc_18 (increases 0.681)
+- NR-AhR: RDKitDesc_08 (decreases 1.34), RDKitDesc_11 (decreases 0.713), ECFP4_0672 (increases 0.676)
+- NR-AR-LBD: ECFP4_1391 (decreases 1.44), Scalar_SAS (increases 1.04), RDKitDesc_08 (increases 0.974)
+- NR-ER: ECFP4_1975 (increases 0.523), ECFP4_1923 (decreases 0.493), ECFP4_0197 (increases 0.42)
+- NR-ER-LBD: ECFP4_1226 (decreases 0.94), MACCS_104 (decreases 0.865), RDKitDesc_00 (increases 0.837)
+- NR-PPAR-gamma: MACCS_082 (decreases 1.5), RDKitDesc_00 (increases 1.01), MACCS_097 (decreases 0.986)
+- SR-ARE: ECFP4_1216 (increases 1.37), ECFP4_1689 (decreases 0.991), RDKitDesc_08 (decreases 0.813)
+- SR-ATAD5: Scalar_QED (decreases 1.69), RDKitDesc_00 (increases 1.43), MACCS_082 (decreases 0.927)
+- SR-HSE: ECFP4_1689 (decreases 2.17), Scalar_QED (decreases 1.03), Scalar_SAS (increases 0.873)
+- SR-MMP: RDKitDesc_08 (decreases 1.62), Scalar_QED (decreases 0.795), ECFP4_1689 (decreases 0.539)
+- SR-p53: ECFP4_0545 (increases 2.33), ECFP4_0197 (decreases 1.97), Scalar_QED (decreases 0.792)
+- NR-Aromatase: RDKitDesc_08 (decreases 1.29), ECFP4_1689 (decreases 0.794), MACCS_095 (decreases 0.776)
+
+🔎 FINAL SUMMARY
+--------------------------------------------------------------------------------
+This compound shows a favorable predicted safety profile with no significant activation of major toxicity pathways, suggesting low predicted biological risk.
+
+================================================================================

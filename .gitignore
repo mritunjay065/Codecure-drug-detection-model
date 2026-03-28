@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+
+# Large generated artifacts (regenerate via pipeline)
+processed/
+data/processed/
+results/
+checkpoints/
+
+# Numpy artifacts
+*.npy
+*.npz
+
+# Reports / outputs (keep the code; reports optional)
+# Uncomment if you don't want reports tracked
+# unified_reports/
+
+# Optional frontend background asset (generated)
+frontend/assets/background.png

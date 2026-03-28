@@ -1,0 +1,278 @@
+#!/usr/bin/env python
+"""
+EXECUTABLE MODEL TEST EXAMPLES
+Copy and run any example below
+"""
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent / 'src'))
+
+print("\n" + "="*80)
+print("MODEL TESTING EXAMPLES - Copy from below and run")
+print("="*80 + "\n")
+
+print("""
+EXAMPLE 1: Test Feature Engineering
+====================================
+
+from src.features import FeatureEngineering
+import numpy as np
+
+fe = FeatureEngineering()
+smiles = 'CC(=O)Oc1ccccc1C(=O)O'  # Aspirin
+
+ecfp4 = fe.compute_ecfp4(smiles)
+maccs = fe.compute_maccs(smiles)
+rdkit = fe.compute_rdkit_descriptors(smiles)
+logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+
+if ecfp4 is not None and maccs is not None:
+    features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas])
+    print(f"SUCCESS: Feature shape={features.shape}")
+else:
+    print("FAILED: Feature computation")
+
+---
+
+EXAMPLE 2: Single Compound Prediction
+======================================
+
+import pickle
+import numpy as np
+from pathlib import Path
+from src.features import FeatureEngineering
+
+fe = FeatureEngineering()
+smiles = 'CC(=O)Oc1ccccc1C(=O)O'
+
+# Features
+ecfp4 = fe.compute_ecfp4(smiles)
+maccs = fe.compute_maccs(smiles)
+rdkit = fe.compute_rdkit_descriptors(smiles)
+logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas]).reshape(1, -1)
+
+# Load model
+model_path = Path('data/models/xgboost_NR-AR.pkl')
+if model_path.exists():
+    with open(model_path, 'rb') as f:
+        model = pickle.load(f)
+    
+    prob = model.predict_proba(features)[0, 1]
+    print(f"NR-AR probability: {prob:.4f}")
+    
+    if prob > 0.75:
+        print("Result: HIGHLY TOXIC")
+    elif prob > 0.50:
+        print("Result: TOXIC")
+    elif prob > 0.25:
+        print("Result: MODERATE")
+    else:
+        print("Result: LOW RISK")
+else:
+    print("Model not found")
+
+---
+
+EXAMPLE 3: Multiple Compounds
+==============================
+
+import pickle
+import numpy as np
+import pandas as pd
+from pathlib import Path
+from src.features import FeatureEngineering
+
+compounds = {
+    'Aspirin': 'CC(=O)Oc1ccccc1C(=O)O',
+    'Ibuprofen': 'CC(C)Cc1ccc(cc1)C(C)C(=O)O',
+    'Caffeine': 'CN1C=NC2=C1C(=O)N(C(=O)N2C)C',
+}
+
+fe = FeatureEngineering()
+features_list = []
+valid_compounds = []
+
+for name, smiles in compounds.items():
+    ecfp4 = fe.compute_ecfp4(smiles)
+    maccs = fe.compute_maccs(smiles)
+    if ecfp4 is not None and maccs is not None:
+        rdkit = fe.compute_rdkit_descriptors(smiles)
+        logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+        features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas])
+        features_list.append(features)
+        valid_compounds.append(name)
+
+X = np.array(features_list)
+
+model_path = Path('data/models/xgboost_SR-MMP.pkl')
+if model_path.exists():
+    with open(model_path, 'rb') as f:
+        model = pickle.load(f)
+    
+    probs = model.predict_proba(X)[:, 1]
+    
+    for name, prob in zip(valid_compounds, probs):
+        print(f"{name}: {prob:.4f}")
+
+---
+
+EXAMPLE 4: All Endpoints for One Compound
+==========================================
+
+import pickle
+import numpy as np
+from pathlib import Path
+from src.features import FeatureEngineering
+
+fe = FeatureEngineering()
+smiles = 'CC(=O)Oc1ccccc1C(=O)O'  # Aspirin
+endpoints = ['NR-AR', 'NR-AhR', 'SR-ARE', 'SR-MMP', 'SR-p53']
+
+# Create features once
+ecfp4 = fe.compute_ecfp4(smiles)
+maccs = fe.compute_maccs(smiles)
+rdkit = fe.compute_rdkit_descriptors(smiles)
+logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas]).reshape(1, -1)
+
+# Predict for each endpoint
+for endpoint in endpoints:
+    model_path = Path(f'data/models/xgboost_{endpoint}.pkl')
+    if model_path.exists():
+        with open(model_path, 'rb') as f:
+            model = pickle.load(f)
+        prob = model.predict_proba(features)[0, 1]
+        print(f"{endpoint}: {prob:.4f}")
+
+---
+
+EXAMPLE 5: Compare All Models
+==============================
+
+import pickle
+import numpy as np
+from pathlib import Path
+from src.features import FeatureEngineering
+
+fe = FeatureEngineering()
+smiles = 'CC(=O)Oc1ccccc1C(=O)O'
+endpoint = 'SR-MMP'
+models = ['xgboost', 'lightgbm', 'dmpnn', 'chemberta']
+
+# Features
+ecfp4 = fe.compute_ecfp4(smiles)
+maccs = fe.compute_maccs(smiles)
+rdkit = fe.compute_rdkit_descriptors(smiles)
+logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas]).reshape(1, -1)
+
+# Test each model
+for model_type in models:
+    model_path = Path(f'data/models/{model_type}_{endpoint}.pkl')
+    if model_path.exists():
+        try:
+            with open(model_path, 'rb') as f:
+                model = pickle.load(f)
+            prob = model.predict_proba(features)[0, 1]
+            print(f"{model_type.upper()}: {prob:.4f}")
+        except Exception as e:
+            print(f"{model_type.upper()}: ERROR - {type(e).__name__}")
+
+---
+
+EXAMPLE 6: Load CSV and Predict
+================================
+
+import pickle
+import pandas as pd
+import numpy as np
+from pathlib import Path
+from src.features import FeatureEngineering
+
+# First: Create sample_compounds.csv with columns: compound_id, smiles
+
+csv_file = 'sample_compounds.csv'
+if Path(csv_file).exists():
+    df = pd.read_csv(csv_file)
+    print(f"Loaded {len(df)} compounds")
+    
+    fe = FeatureEngineering()
+    features_list = []
+    valid_indices = []
+    
+    for idx, row in df.iterrows():
+        smiles = row['smiles']
+        ecfp4 = fe.compute_ecfp4(smiles)
+        maccs = fe.compute_maccs(smiles)
+        
+        if ecfp4 is not None and maccs is not None:
+            rdkit = fe.compute_rdkit_descriptors(smiles)
+            logp, qed, sas = fe.compute_logp_qed_sas(smiles)
+            features = np.hstack([ecfp4, maccs, rdkit, logp, qed, sas])
+            features_list.append(features)
+            valid_indices.append(idx)
+    
+    X = np.array(features_list)
+    
+    # Predict
+    endpoints = ['NR-AR', 'SR-MMP', 'SR-p53']
+    model_type = 'xgboost'
+    
+    for endpoint in endpoints:
+        model_path = Path(f'data/models/{model_type}_{endpoint}.pkl')
+        if model_path.exists():
+            with open(model_path, 'rb') as f:
+                model = pickle.load(f)
+            
+            probs = model.predict_proba(X)[:, 1]
+            df.loc[valid_indices, f'{endpoint}_prob'] = probs
+            print(f"Predicted {endpoint}")
+    
+    # Save
+    df.to_csv('results.csv', index=False)
+    print(f"Saved to: results.csv")
+else:
+    print("Create sample_compounds.csv first")
+
+---
+
+REFERENCE INFORMATION
+====================
+
+Feature Dimensions: 2247
+  - ECFP4: 2048
+  - MACCS: 167
+  - RDKit: 29
+  - Properties: 3
+
+Endpoints (12 total):
+  NR-AR, NR-AhR, NR-AR-LBD, NR-ER, NR-ER-LBD, NR-PPAR-gamma,
+  SR-ARE, SR-ATAD5, SR-HSE, SR-MMP, SR-p53, NR-Aromatase
+
+Models (4 types):
+  xgboost, lightgbm, dmpnn, chemberta
+
+Probability Interpretation:
+  > 0.75  = HIGHLY TOXIC
+  0.50-0.75 = TOXIC
+  0.25-0.50 = MODERATE
+  < 0.25  = LOW RISK
+
+Metrics Available:
+  AUC, Accuracy, F1, Recall, Precision, Specificity, Sensitivity, MCC
+  Location: data/processed/metrics_phase3_tox21_30epochs.csv
+
+---
+
+NEXT STEPS:
+1. Copy an example above
+2. Create new Python file or paste into Python
+3. Run it
+4. Check results
+
+For detailed guide, see TESTING_QUICKSTART.md
+""")
+
+print("="*80)

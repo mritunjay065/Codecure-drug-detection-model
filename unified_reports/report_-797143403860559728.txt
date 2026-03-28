@@ -1,0 +1,36 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: CCN(CC)CCOC(=O)c1ccc(Cl)cc1
+Molecular Weight: 255.75 g/mol
+logP (Descriptor): 2.84
+H-Bond Donors: 0
+H-Bond Acceptors: 3
+Rotatable Bonds: 6
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      : ERROR - [20:58:11] C:\buildkite-agent\builds\buildkite-windows-cpu-autoscaling-group-i-0fdc6d574b9c0d168-1\xgboost\xgboost-ci-windows\src\learner.cc:1510: Check failed: learner_model_param_.num_feature >= p_fmat->Info().num_col_ (1199 vs. 2225) : Number of columns does not match number of features in booster.
+qed       : ERROR - [20:58:11] C:\buildkite-agent\builds\buildkite-windows-cpu-autoscaling-group-i-0fdc6d574b9c0d168-1\xgboost\xgboost-ci-windows\src\learner.cc:1510: Check failed: learner_model_param_.num_feature >= p_fmat->Info().num_col_ (1199 vs. 2225) : Number of columns does not match number of features in booster.
+SAS       : ERROR - [20:58:12] C:\buildkite-agent\builds\buildkite-windows-cpu-autoscaling-group-i-0fdc6d574b9c0d168-1\xgboost\xgboost-ci-windows\src\learner.cc:1510: Check failed: learner_model_param_.num_feature >= p_fmat->Info().num_col_ (1199 vs. 2225) : Number of columns does not match number of features in booster.
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 0.00%
+   High-Risk Endpoints: 0/0
+   Critical Endpoints: 0/0
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ APPROVED - Low toxicity risk, proceed normally
+
+================================================================================

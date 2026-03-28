@@ -1,0 +1,77 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: Cc1cccc[n+]1[O-]
+Molecular Weight: 109.13 g/mol
+logP (Descriptor): 0.63
+H-Bond Donors: 0
+H-Bond Acceptors: 1
+Rotatable Bonds: 0
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      : ERROR - Model not found
+qed       : ERROR - Model not found
+SAS       : ERROR - Model not found
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🟢 SR-ARE              :  3.32% ~ LOW       
+🟢 NR-ER               :  2.82% ~ LOW       
+🟢 SR-MMP              :  0.28% ~ LOW       
+🟢 SR-HSE              :  0.05% ~ LOW       
+🟢 NR-AhR              :  0.02% ~ LOW       
+🟢 NR-ER-LBD           :  0.01% ~ LOW       
+🟢 SR-ATAD5            :  0.01% ~ LOW       
+🟢 SR-p53              :  0.01% ~ LOW       
+🟢 NR-AR               :  0.00% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 NR-Aromatase        :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 98.91%
+   High-Risk Endpoints: 0/12
+   Critical Endpoints: 0/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ APPROVED - Low toxicity risk, proceed normally
+
+🧠 EXPLANATION (SHAP / XAI)
+--------------------------------------------------------------------------------
+This report can include SHAP (TreeSHAP) explanations when you run with --explain.
+- For Tox21 LightGBM models, SHAP contributions are shown in RAW units (log-odds).
+  Positive contribution = increases toxicity probability; negative = decreases.
+- For ZINC XGBoost regression models, SHAP contributions sum to the predicted value.
+- Output files (CSV + plots) are written under: processed/xai_outputs/
+
+XAI output directory: data\processed\xai_outputs\unified_8365681866288687569
+
+Top drivers (ZINC properties):
+- logP: (no explanation)
+- qed: (no explanation)
+- SAS: (no explanation)
+
+Top drivers (Tox21 endpoints):
+- NR-AR: Scalar_QED (decreases 0.99), RDKitDesc_18 (decreases 0.746), RDKitDesc_14 (increases 0.647)
+- NR-AhR: RDKitDesc_11 (increases 1.3), RDKitDesc_08 (decreases 0.951), ECFP4_0463 (decreases 0.727)
+- NR-AR-LBD: ECFP4_0418 (increases 1.72), ECFP4_0598 (decreases 1.44), RDKitDesc_08 (increases 0.982)
+- NR-ER: RDKitDesc_10 (increases 0.98), ECFP4_1003 (increases 0.307), RDKitDesc_18 (increases 0.296)
+- NR-ER-LBD: RDKitDesc_18 (decreases 0.849), RDKitDesc_00 (decreases 0.663), RDKitDesc_09 (decreases 0.521)
+- NR-PPAR-gamma: RDKitDesc_00 (decreases 1.97), ECFP4_0418 (increases 0.94), Scalar_QED (increases 0.919)
+- SR-ARE: ECFP4_1003 (increases 0.757), RDKitDesc_09 (decreases 0.521), RDKitDesc_19 (decreases 0.473)
+- SR-ATAD5: RDKitDesc_00 (decreases 2.38), Scalar_QED (increases 1.04), RDKitDesc_09 (decreases 0.908)
+- SR-HSE: ECFP4_1572 (increases 1.24), Scalar_QED (increases 0.929), RDKitDesc_00 (decreases 0.796)
+- SR-MMP: Scalar_QED (increases 1.12), RDKitDesc_00 (decreases 1.09), RDKitDesc_19 (decreases 0.793)
+- SR-p53: RDKitDesc_00 (decreases 1.93), Scalar_QED (increases 0.917), ECFP4_0598 (decreases 0.742)
+- NR-Aromatase: ECFP4_0598 (decreases 1.2), RDKitDesc_10 (decreases 1.2), ECFP4_0463 (increases 1.02)
+
+================================================================================

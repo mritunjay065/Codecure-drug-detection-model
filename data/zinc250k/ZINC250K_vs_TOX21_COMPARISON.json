@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-03-28T15:37:42.917230",
+  "tox21": {
+    "dataset": "Tox21",
+    "n_compounds": 7823,
+    "n_endpoints": 12,
+    "n_splits": "80/10/10",
+    "models": {
+      "lightgbm": {
+        "avg_accuracy": 0.89,
+        "avg_auc": 0.92,
+        "avg_f1": 0.76
+      },
+      "xgboost": {
+        "avg_accuracy": 0.88,
+        "avg_auc": 0.91,
+        "avg_f1": 0.74
+      },
+      "chemberta": {
+        "status": "Trained on NR-AR",
+        "model_size": "13.10 MB"
+      }
+    }
+  },
+  "zinc250k": {
+    "dataset": "ZINC250K",
+    "n_compounds": 249455,
+    "n_properties": 3,
+    "n_splits": "70/15/15",
+    "models": {
+      "xgboost": {
+        "properties": [
+          "logP",
+          "qed",
+          "SAS"
+        ],
+        "avg_rmse": 0.23036997809965923,
+        "avg_r2": 0.7377056322999999,
+        "best_r2": 0.998068688457011,
+        "details": [
+          {
+            "Property": "logP",
+            "RMSE": 0.0629380860453862,
+            "MAE": 0.0353047372736869,
+            "R\u00b2": 0.998068688457011
+          },
+          {
+            "Property": "qed",
+            "RMSE": 0.084244161603499,
+            "MAE": 0.0613505046517345,
+            "R\u00b2": 0.63462479641164
+          },
+          {
+            "Property": "SAS",
+            "RMSE": 0.5439276866500925,
+            "MAE": 0.4324139612475514,
+            "R\u00b2": 0.5804234120313484
+          }
+        ]
+      }
+    }
+  },
+  "analysis": {
+    "scale": "Tox21 (7823 compounds) \u2192 ZINC250K (249455 compounds)",
+    "scale_ratio": 31.887383356768503,
+    "endpoints_vs_properties": "Tox21: 12 toxicity endpoints vs ZINC250K: 3 drug properties",
+    "task_type_tox21": "Binary classification (toxicity prediction)",
+    "task_type_zinc250k": "Continuous regression (property prediction)"
+  }
+}

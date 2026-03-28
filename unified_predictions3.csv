@@ -1,0 +1,4 @@
+SMILES,Overall_Risk,High_Risk_Endpoints,Confidence,logP,QED,SAS
+C[C@H](NC(=S)N(Cc1cc2cc3c(cc2[nH]c1=O)OCCO3)C1CCCC1)c1ccccc1,MODERATE,3,0.8005,4.6029,0.4574,4.5546
+CC(C)(C)C(=O)C1=C(O)C(=O)N(Cc2ccccc2)[C@@H]1c1cccnc1,LOW,0,0.9763,3.4173,0.5771,5.1509
+COc1ccc(NC(=O)c2cc(-c3cccs3)[nH]n2)cc1,CRITICAL,3,0.8138,3.2539,0.6207,5.1027

@@ -1,0 +1,48 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: CCn1cc(C(=O)N[C@H]2CC(=O)N(C)C2)c(C(C)C)n1
+Molecular Weight: 278.36 g/mol
+logP (Descriptor): 0.99
+H-Bond Donors: 1
+H-Bond Acceptors: 4
+Rotatable Bonds: 4
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      :   0.9809 ~ Low        (Lipophilicity: 0.98)
+qed       :   0.8638 ~ High       (Drug-likeness: 0.86)
+SAS       :   3.0837 ~ Moderate   (Complexity: 3.08)
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🟢 NR-ER               :  0.19% ~ LOW       
+🟢 NR-AhR              :  0.02% ~ LOW       
+🟢 SR-ARE              :  0.02% ~ LOW       
+🟢 SR-MMP              :  0.01% ~ LOW       
+🟢 NR-AR               :  0.00% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-ER-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 SR-ATAD5            :  0.00% ~ LOW       
+🟢 SR-HSE              :  0.00% ~ LOW       
+🟢 SR-p53              :  0.00% ~ LOW       
+🟢 NR-Aromatase        :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 99.96%
+   High-Risk Endpoints: 0/12
+   Critical Endpoints: 0/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ APPROVED - Low toxicity risk, proceed normally
+
+================================================================================

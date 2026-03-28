@@ -1,0 +1,77 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: CCc1ccc(CNC(=O)c2ccc(-c3nccnc3N3CCCCC3)cc2)cc1
+Molecular Weight: 400.53 g/mol
+logP (Descriptor): 4.63
+H-Bond Donors: 1
+H-Bond Acceptors: 4
+Rotatable Bonds: 6
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      :   4.6281 ~ Moderate   (Lipophilicity: 4.63)
+qed       :   0.5782 ~ Moderate   (Drug-likeness: 0.58)
+SAS       :   2.5751 ~ High       (Complexity: 2.58)
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🟠 SR-ARE              : 57.83% ~ HIGH      
+🟢 NR-ER               : 10.59% ~ LOW       
+🟢 SR-MMP              :  1.66% ~ LOW       
+🟢 NR-AhR              :  1.09% ~ LOW       
+🟢 NR-Aromatase        :  0.16% ~ LOW       
+🟢 SR-HSE              :  0.05% ~ LOW       
+🟢 NR-AR               :  0.01% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-ER-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 SR-ATAD5            :  0.00% ~ LOW       
+🟢 SR-p53              :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🟢 OVERALL RISK LEVEL: LOW
+   Confidence: 90.71%
+   High-Risk Endpoints: 1/12
+   Critical Endpoints: 0/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+✓ APPROVED - Low toxicity risk, proceed normally
+
+🧠 EXPLANATION (SHAP / XAI)
+--------------------------------------------------------------------------------
+This report can include SHAP (TreeSHAP) explanations when you run with --explain.
+- For Tox21 LightGBM models, SHAP contributions are shown in RAW units (log-odds).
+  Positive contribution = increases toxicity probability; negative = decreases.
+- For ZINC XGBoost regression models, SHAP contributions sum to the predicted value.
+- Output files (CSV + plots) are written under: processed/xai_outputs/
+
+XAI output directory: C:\Users\mritu\OneDrive\Desktop\codecure\processed\xai_outputs\unified_6503040376882942336
+
+Top drivers (ZINC properties):
+- logP: RDKit_LogP (increases 2.09), RDKit_MW (increases 0.0401), RDKit_NumAtoms (increases 0.0209), RDKit_TPSA (increases 0.0114), RDKit_HBD (increases 0.0102)
+- qed: RDKit_LogP (decreases 0.106), RDKit_MW (decreases 0.0365), RDKit_NumAtoms (decreases 0.0333), RDKit_HBD (increases 0.0232), RDKit_HBA (increases 0.0163)
+- SAS: RDKit_LogP (decreases 0.586), RDKit_NumRings (increases 0.163), RDKit_NumAtoms (decreases 0.0815), RDKit_MW (increases 0.0807), RDKit_HBD (decreases 0.0313)
+
+Top drivers (Tox21 endpoints):
+- NR-AR: ECFP4_0680 (increases 1.12), Scalar_SAS (decreases 0.716), ECFP4_1071 (decreases 0.661)
+- NR-AhR: Scalar_logP (increases 1.49), ECFP4_0463 (decreases 0.897), ECFP4_1799 (decreases 0.707)
+- NR-AR-LBD: ECFP4_1028 (decreases 1.45), ECFP4_0407 (increases 1.41), ECFP4_1866 (decreases 1.19)
+- NR-ER: ECFP4_0680 (increases 1.25), ECFP4_0130 (increases 0.9), ECFP4_1071 (decreases 0.882)
+- NR-ER-LBD: Scalar_logP (increases 0.991), ECFP4_0130 (increases 0.982), ECFP4_1573 (decreases 0.918)
+- NR-PPAR-gamma: Scalar_logP (increases 2.52), ECFP4_0265 (increases 1.32), ECFP4_1160 (increases 0.845)
+- SR-ARE: Scalar_logP (increases 2.35), ECFP4_0463 (increases 1.54), ECFP4_0323 (decreases 0.799)
+- SR-ATAD5: Scalar_logP (increases 0.78), ECFP4_0002 (decreases 0.632), ECFP4_1866 (decreases 0.542)
+- SR-HSE: Scalar_logP (increases 1.73), ECFP4_0407 (decreases 0.651), ECFP4_1573 (increases 0.643)
+- SR-MMP: Scalar_logP (increases 2.55), ECFP4_0130 (increases 1), ECFP4_1480 (decreases 0.932)
+- SR-p53: Scalar_logP (increases 1.69), ECFP4_1754 (decreases 1.33), ECFP4_0197 (decreases 1.25)
+- NR-Aromatase: Scalar_logP (increases 4.12), ECFP4_0197 (decreases 0.606), ECFP4_0145 (decreases 0.516)
+
+================================================================================

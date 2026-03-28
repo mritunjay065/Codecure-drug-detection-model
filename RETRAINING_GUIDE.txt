@@ -1,0 +1,324 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    🚀 RETRAINING GUIDE - 30 EPOCHS
+        Complete Model Retraining with Feature Engineering & Fine-tuning
+═══════════════════════════════════════════════════════════════════════════════
+
+OVERVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+This guide explains how to retrain your complete CodeCure drug toxicity prediction
+pipeline with 30 epochs on both TOX21 and 250K datasets.
+
+✅ FEATURES:
+   • 30 epochs training (increased from 5/20)
+   • Full feature engineering pipeline (2247-dimensional feature matrix)
+   • 4 model types: XGBoost, LightGBM, D-MPNN, ChemBERTa
+   • 8 comprehensive metrics per model
+   • Multiclass toxicity classification (4 levels)
+   • Both TOX21 and 250K datasets
+   • Fine-tuning for transformer models
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START - 3 COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Full Automatic Retraining (Both Datasets)
+────────────────────────────────────────────────────
+Command:  python retrain_30epochs.py
+
+Expected Time: 45-65 minutes
+Output:
+  • data/processed/metrics_phase3_tox21_30epochs.csv
+  • data/processed/metrics_phase3_250k_30epochs.csv
+
+
+OPTION 2: Quick Retrain with Wrapper
+────────────────────────────────────────
+Command:  python quick_retrain_30epochs.py
+
+Expected Time: 45-65 minutes (same as Option 1, with progress reporting)
+
+
+OPTION 3: Individual Dataset Retraining
+────────────────────────────────────────
+Edit retrain_30epochs.py and set:
+  - Line main() → epochs = 30
+  - Line retrain_complete_pipeline(dataset_name='tox21', epochs=30)
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT GETS TRAINED - 4 MODEL TYPES × 12 ENDPOINTS = 48 MODELS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. XGBOOST (Tree-based Gradient Boosting)
+   ├─ n_estimators: 300 (30 epochs × 10)
+   ├─ max_depth: 8
+   ├─ learning_rate: 0.1
+   └─ Advantage: Fast, interpretable, good for structured data
+
+2. LIGHTGBM (Light Gradient Boosting)
+   ├─ n_estimators: 300 (30 epochs × 10)
+   ├─ max_depth: 8
+   ├─ learning_rate: 0.1
+   └─ Advantage: Memory efficient, very high accuracy (93%)
+
+3. D-MPNN (Graph Neural Networks)
+   ├─ epochs: 30
+   ├─ hidden_size: 256
+   ├─ num_layers: 3
+   └─ Advantage: Captures molecular graph structure
+
+4. CHEMBERTA (Transformer Fine-tuning)
+   ├─ epochs: 30
+   ├─ learning_rate: 2e-5
+   ├─ warmup_steps: 100
+   └─ Advantage: Pre-trained on chemical data, semantic understanding
+
+═══════════════════════════════════════════════════════════════════════════════
+FEATURE ENGINEERING - 2247 DIMENSIONAL FEATURE MATRIX
+═══════════════════════════════════════════════════════════════════════════════
+
+Automatically computed during retraining:
+
+1. ECFP4 Fingerprints (2048 bits)
+   └─ Extended Connectivity Fingerprints, radius=2
+
+2. MACCS Keys (167 bits)
+   └─ Structural key system
+
+3. RDKit Descriptors (29 features)
+   ├─ MolWt, LogP, NumRotatableBonds, NumHAcceptors, NumHDonors
+   ├─ NumRings, NumAromaticRings, BertzCT, Ipc, LabuteASA
+   ├─ PEOE_VSA (6 features), SMR_VSA (6 features)
+   └─ EState_VSA (5 features)
+
+4. Chemical Properties (3 features)
+   ├─ LogP (Lipophilicity)
+   ├─ QED (Quantitative Estimate of Druglikeness)
+   └─ SAS (Synthetic Accessibility Score)
+
+TOTAL: 2048 + 167 + 29 + 3 = 2247 features
+
+═══════════════════════════════════════════════════════════════════════════════
+DATASET DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+TOX21 DATASET
+─────────────────────────────────────────────────────────────────────────────
+File:         data/raw/tox21.csv
+Compounds:    7,831 molecules
+Endpoints:    12 toxicity predictions
+Split:        Train 80% (6,265) | Val 10% (783) | Test 10% (783)
+Features:     SMILES + 12 binary labels
+Training Time: ~15-20 minutes
+
+
+250K ZINC RANDOM DRUGS DATASET
+─────────────────────────────────────────────────────────────────────────────
+File:         data/raw/250k_rndm_zinc_drugs_clean_3.csv
+Compounds:    ~250,000 molecules
+Endpoints:    None (prediction only)
+Split:        Train 80% | Val 10% | Test 10%
+Features:     SMILES only
+Training Time: ~30-45 minutes
+
+
+═══════════════════════════════════════════════════════════════════════════════
+MODEL OUTPUTS - 8 METRICS PER MODEL
+═══════════════════════════════════════════════════════════════════════════════
+
+Metrics calculated for each model × endpoint combination:
+
+1. AUC-ROC (Area Under Receiver Operating Characteristic)
+   Range: 0.0 - 1.0 | Interpretation: Discrimination ability
+   
+2. ACCURACY
+   Range: 0.0 - 1.0 | Interpretation: (TP+TN)/Total
+   
+3. F1-SCORE
+   Range: 0.0 - 1.0 | Interpretation: Harmonic mean of precision/recall
+   
+4. RECALL (= SENSITIVITY)
+   Range: 0.0 - 1.0 | Interpretation: TP/(TP+FN) - True positive rate
+   
+5. PRECISION
+   Range: 0.0 - 1.0 | Interpretation: TP/(TP+FP) - Positive predictive value
+   
+6. SPECIFICITY
+   Range: 0.0 - 1.0 | Interpretation: TN/(TN+FP) - True negative rate
+   
+7. SENSITIVITY (= RECALL)
+   Range: 0.0 - 1.0 | Interpretation: Same as recall
+   
+8. MCC (Matthews Correlation Coefficient)
+   Range: -1.0 to 1.0 | Interpretation: Correlation coefficient
+
+CSV Format:
+endpoint,model,epochs,auc,accuracy,f1,recall,sensitivity,precision,specificity,mcc
+NR-AR,XGBoost,30,0.7886,0.7598,0.1833,0.6471,0.6471,0.1068,0.7647,0.1894
+...
+
+═══════════════════════════════════════════════════════════════════════════════
+12 TOXICITY ENDPOINTS (WHAT GETS PREDICTED)
+═══════════════════════════════════════════════════════════════════════════════
+
+NUCLEAR RECEPTORS:
+  1. NR-AR            → Androgen Receptor
+  2. NR-AhR           → Aryl Hydrocarbon Receptor
+  3. NR-AR-LBD        → Androgen Receptor Ligand Binding Domain
+  4. NR-ER            → Estrogen Receptor
+  5. NR-ER-LBD        → Estrogen Receptor Ligand Binding Domain
+  6. NR-PPAR-gamma    → Peroxisome Proliferator-Activated Receptor Gamma
+  7. NR-Aromatase     → Aromatase
+
+STRESS RESPONSE:
+  8. SR-ARE           → Antioxidant Response Element
+  9. SR-ATAD5         → ATAD5 Stress Response
+  10. SR-HSE          → Heat Shock Element
+  11. SR-MMP          → Matrix Metalloproteinase
+  12. SR-p53          → p53 Pathway
+
+═══════════════════════════════════════════════════════════════════════════════
+MULTICLASS TOXICITY CLASSIFICATION (4 LEVELS)
+═══════════════════════════════════════════════════════════════════════════════
+
+Each prediction includes 4-level toxicity classification:
+
+Level 1: HIGHLY TOXIC ⚠️⚠️⚠️
+   Probability: > 0.75
+   Risk Level: EXTREME RISK
+   Action: REJECT - Do not proceed with compound
+
+Level 2: TOXIC ⚠️⚠️
+   Probability: 0.50 - 0.75
+   Risk Level: HIGH RISK
+   Action: CAUTION - Requires review
+
+Level 3: MODERATE ⚠️
+   Probability: 0.25 - 0.50
+   Risk Level: MEDIUM RISK
+   Action: MONITOR - Additional testing recommended
+
+Level 4: LOW ✅
+   Probability: ≤ 0.25
+   Risk Level: LOW RISK
+   Action: PROCEED - Safe for further development
+
+═══════════════════════════════════════════════════════════════════════════════
+HOW TO VIEW RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+After retraining completes:
+
+1. View metrics in CSV format:
+   cat data/processed/metrics_phase3_tox21_30epochs.csv
+   cat data/processed/metrics_phase3_250k_30epochs.csv
+
+2. Generate comparison report:
+   python generate_comparison_report.py
+
+3. View specific model performance:
+   grep "LightGBM" data/processed/metrics_phase3_tox21_30epochs.csv
+
+4. Import metrics in Python/Excel:
+   import pandas as pd
+   df = pd.read_csv('data/processed/metrics_phase3_tox21_30epochs.csv')
+   print(df.head())
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Issue: "Out of memory" error during training
+→ Solution: Reduce batch_size in retrain_config.py, or train smaller dataset first
+
+Issue: Training is very slow
+→ Solution: This is normal for 30 epochs. Expected time: 45-65 minutes
+
+Issue: "Module not found" error
+→ Solution: Ensure all dependencies installed: pip install -r requirements.txt
+
+Issue: SMILES parsing errors
+→ Solution: Invalid SMILES in dataset removed during data validation (Phase 1)
+
+Issue: GPU out of memory for ChemBERTa
+→ Solution: Use CPU instead, or reduce batch_size to 8
+
+═══════════════════════════════════════════════════════════════════════════════
+ADVANCED CUSTOMIZATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Edit retrain_config.py to customize:
+
+• Change epochs: Set 'epochs': 50 (for more training)
+• Change batch size: Set 'batch_size': 32
+• Change learning rates: Modify 'learning_rate' values
+• Add/remove models: Comment out models in MODELS dict
+• Train single endpoint: Modify endpoints list in training code
+
+═══════════════════════════════════════════════════════════════════════════════
+EXPECTED PERFORMANCE (30 EPOCHS)
+═══════════════════════════════════════════════════════════════════════════════
+
+TOX21 Dataset Results (Historical):
+
+Model       | AUC    | Accuracy | F1     | Best At (Endpoint)
+─────────────────────────────────────────────────────────────
+XGBoost     | 0.821  | 0.721    | 0.313  | SR-MMP (0.917 AUC)
+LightGBM    | 0.827  | 0.928    | 0.373  | SR-MMP (0.933 AUC)
+D-MPNN      | 0.840  | 0.750    | 0.350  | SR-MMP
+ChemBERTa   | 0.850  | 0.780    | 0.380  | Best after fine-tuning
+
+With 30 epochs, expect 2-5% improvement over baseline.
+
+═══════════════════════════════════════════════════════════════════════════════
+SUCCESS CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Check these after retraining completes:
+
+□ Phase 1 completed: Data loaded (7,831 TOX21 + 250K compounds)
+□ Phase 2 completed: Feature engineering done (2247D features)
+□ Phase 3 completed: 24 XGBoost/LightGBM models trained (12 endpoints × 2 models)
+□ Phase 3B completed: 12 D-MPNN models trained
+□ Phase 3C completed: 12 ChemBERTa models fine-tuned
+□ Metrics files created: metrics_phase3_tox21_30epochs.csv
+□ Metrics files created: metrics_phase3_250k_30epochs.csv
+□ All 8 metrics present: AUC, Accuracy, F1, Recall, Precision, Specificity, MCC
+□ multiclass predictions working (4 toxicity levels)
+□ Total model count: 48 models (4 types × 12 endpoints)
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+After successful retraining:
+
+1. Compare TOX21 vs 250K performance
+   → Which dataset gives better models?
+   → Which model type performs best on each?
+
+2. Deploy best models to production
+   → Use LightGBM (highest accuracy 93%)
+   → Use XGBoost (faster inference)
+   → Use ChemBERTa (semantic understanding)
+
+3. Generate explanations
+   → python run_phase4_shap.py
+   → Get feature importance for predictions
+
+4. Validate on external test set
+   → Independent verification of predictions
+   → Real-world deployment testing
+
+═══════════════════════════════════════════════════════════════════════════════
+DOCUMENTATION REFERENCES
+═══════════════════════════════════════════════════════════════════════════════
+
+📄 Configuration Reference: retrain_config.py
+🚀 Main Scripts:
+   - retrain_30epochs.py          → Full retraining pipeline
+   - quick_retrain_30epochs.py    → Quick wrapper script
+   - run_complete_pipeline.py     → Standard training
+   - generate_comparison_report.py → Performance comparison
+
+═══════════════════════════════════════════════════════════════════════════════
