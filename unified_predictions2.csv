@@ -1,4 +1,0 @@
-SMILES,Overall_Risk,High_Risk_Endpoints,Confidence,logP,QED,SAS
-Cc1cc(C)nc(N/C(=N/C(=S)Nc2ccc(F)cc2)N2CCC(C(N)=O)CC2)n1,LOW,0,0.9271,2.4983,0.5191,5.8696
-CC(C)(CNC(=O)C(=O)c1cnn(-c2ccccc2)c1)[NH+]1CCCCC1,LOW,0,0.9943,0.9345,0.5887,6.3763
-CCCn1cc[nH+]c1C[C@H]1CCCC[C@@H]([NH3+])C1,LOW,0,0.9996,1.4805,0.7993,5.8126
