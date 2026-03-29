@@ -1,0 +1,82 @@
+
+================================================================================
+                 UNIFIED TOXICITY & PROPERTY ASSESSMENT REPORT                  
+================================================================================
+
+📝 INPUT MOLECULE
+--------------------------------------------------------------------------------
+SMILES: O=C(Nc1nc[nH]n1)c1cccnc1Nc1cccc(F)c1
+Molecular Weight: 298.28 g/mol
+logP (Descriptor): 2.33
+H-Bond Donors: 3
+H-Bond Acceptors: 5
+Rotatable Bonds: 4
+
+🔎 Key structural insights
+--------------------------------------------------------------------------------
+- Aromatic ring(s) present → may influence stress-response assays
+
+📊 MOLECULAR PROPERTIES (ZINC250K)
+--------------------------------------------------------------------------------
+logP      :   2.3347 ~ Moderate   (Lipophilicity: 2.33)
+qed       :   0.6868 ~ Moderate   (Drug-likeness: 0.69)
+SAS       :   2.6279 ~ High       (Complexity: 2.63)
+
+☢️  TOXICITY RISK ASSESSMENT (Tox21 - 12 Endpoints)
+--------------------------------------------------------------------------------
+🔴 NR-AhR              : 96.65% ~ CRITICAL  
+🔴 SR-MMP              : 92.29% ~ CRITICAL  
+🟡 SR-ATAD5            : 37.01% ~ MODERATE  
+🟢 SR-ARE              : 24.04% ~ LOW       
+🟢 NR-ER               :  0.33% ~ LOW       
+🟢 SR-p53              :  0.28% ~ LOW       
+🟢 NR-Aromatase        :  0.04% ~ LOW       
+🟢 NR-ER-LBD           :  0.01% ~ LOW       
+🟢 NR-AR               :  0.00% ~ LOW       
+🟢 NR-AR-LBD           :  0.00% ~ LOW       
+🟢 NR-PPAR-gamma       :  0.00% ~ LOW       
+🟢 SR-HSE              :  0.00% ~ LOW       
+
+                              🎯 OVERALL ASSESSMENT                              
+================================================================================
+
+🔴 OVERALL RISK LEVEL: CRITICAL
+   Confidence: 85.79%
+
+Confidence is based on:
+- prediction margin from decision boundary (avg |p-0.5|×2 across endpoints) → 87.87%
+- model agreement (LightGBM vs XGBoost; 12 endpoints) → 80.94%
+- deep model cross-check agreement (ChemBERTa/MPNN) → not available
+   High-Risk Endpoints: 2/12
+   Critical Endpoints: 2/12
+
+💡 RECOMMENDATIONS
+--------------------------------------------------------------------------------
+❌ DO NOT PROCEED - Unacceptable toxicity risk
+
+🧪 DEEP MODEL CROSS-CHECK (ChemBERTa / MPNN)
+--------------------------------------------------------------------------------
+ChemBERTa (multitask):
+  Status: UNAVAILABLE (RuntimeError: PyTorch unavailable: ModuleNotFoundError: No module named 'torch')
+MPNN (multitask):
+  Status: UNAVAILABLE (RuntimeError: PyTorch unavailable: ModuleNotFoundError: No module named 'torch')
+
+🧬 BIOLOGICAL INTERPRETATION
+--------------------------------------------------------------------------------
+- SR-MMP activation suggests mitochondrial membrane potential disruption (mitochondrial toxicity)
+- SR-ARE not strongly activated → no oxidative-stress response signal at this model’s thresholds
+- No combined mitochondrial + oxidative stress activation pattern detected
+
+🧠 EXPLANATION (SHAP / XAI)
+--------------------------------------------------------------------------------
+This report can include SHAP (TreeSHAP) explanations when you run with --explain.
+- For Tox21 LightGBM models, SHAP contributions are shown in RAW units (log-odds).
+  Positive contribution = increases toxicity probability; negative = decreases.
+- For ZINC XGBoost regression models, SHAP contributions sum to the predicted value.
+- Output files (CSV + plots) are written under: processed/xai_outputs/
+
+🔎 FINAL SUMMARY
+--------------------------------------------------------------------------------
+This compound shows notable predicted activation of toxicity pathways, suggesting elevated predicted biological risk and the need for further safety evaluation.
+
+================================================================================
