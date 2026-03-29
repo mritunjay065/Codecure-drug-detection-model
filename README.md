@@ -7,8 +7,7 @@ This is a comprehensive machine learning system for predicting drug toxicity usi
 - **Multi-endpoint toxicity prediction** across 12 biological assays
 - **Advanced feature engineering** (ECFP4, MACCS, RDKit 2D descriptors)
 - **Ensemble models** (XGBoost, LightGBM; optional deep baselines)
-- **5-layer Explainable AI** (XAI) stack
-- **Web frontend** interface (HTML/CSS/JS) + backend API + CLI reports
+- **4-layer Explainable AI** (XAI) stack
 
 ## ✅ Deliverables (Submission Checklist)
 
@@ -53,39 +52,7 @@ python single_smiles_report.py "CC(=O)Oc1ccccc1C(=O)O" --save-plots
    - `unified_pipeline.py` (single-compound report; includes optional deep-model cross-check if available)
    - `single_smiles_report.py` (single-compound prediction + optional plots)
 
-Static frontend (HTML/CSS/JS + Python Backend API):
 
-The frontend is a modern, responsive web app integrated with a Python backend. It provides:
-- Project overview + model architecture explanation
-- Live SMILES prediction with risk assessment
-- 12 endpoint probabilities dashboard
-- Molecular properties (logP, QED, SAS)
-- Optional SHAP feature importance explanations
-- Structural alerts detection
-- View a detailed assessment report in-app
-- Download the assessment report as a TXT file
-
-**Setup (recommended):**
-
-Terminal 1 - Start the prediction API server:
-```bash
-python backend_api.py
-```
-
-Terminal 2 - Serve the frontend:
-```bash
-python -m http.server 8000 --directory frontend
-```
-
-Then open: [http://localhost:8000/](http://localhost:8000/)
-
-**Optional: Extract background image:**
-
-To remove the foreground object from your image and use it as a page background:
-
-```bash
-python tools/prepare_frontend_background.py assets\\frontend_source.png --output frontend\\assets\\background.png
-```
 
 ### Centralized images folder
 
