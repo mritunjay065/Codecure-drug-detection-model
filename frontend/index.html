@@ -1,131 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CodeCure — Toxicity Prediction</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeCure — 3D Drug Toxicity Screening</title>
+    <meta name="description" content="AI-powered drug toxicity prediction with 3D molecular visualization" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="bg" aria-hidden="true"></div>
-    <div class="overlay" aria-hidden="true"></div>
-
-    <main class="container">
-      <!-- HEADER -->
-      <header class="header">
-        <h1>CodeCure</h1>
-        <p class="subtitle">AI-powered drug toxicity screening</p>
-      </header>
-
-      <!-- PROJECT INTRO -->
-      <section class="card intro">
-        <h2>About CodeCure</h2>
-        <p>
-          CodeCure predicts drug toxicity across <strong>12 biological assays</strong> (Tox21 dataset) using an
-          <strong>ensemble of machine learning models</strong>:
-        </p>
-        <ul class="list">
-          <li><strong>XGBoost</strong> — fast gradient-boosted trees</li>
-          <li><strong>LightGBM</strong> — memory-efficient ensemble (typically the best performer)</li>
-          <li><strong>Deep learning baselines</strong> — optional ChemBERTa (transformer) + D-MPNN (graph neural net)</li>
-        </ul>
-        <p>
-          Each compound is represented by <strong>2,247-dimensional molecular features</strong>: ECFP4 fingerprints,
-          MACCS keys, RDKit 2D descriptors, and physicochemical properties (logP, QED, SAS).
-        </p>
-        <p class="key">🎯 Goal: Support drug discovery teams with rapid, explainable toxicity screening.</p>
-      </section>
-
-      <!-- PREDICTION FORM -->
-      <section class="card form-card">
-        <h2>Predict Toxicity</h2>
-        <p class="desc">Enter a SMILES string and get predictions across all 12 endpoints.</p>
-
-        <form id="predictForm" class="form" autocomplete="off">
-          <label class="label" for="smilesInput">SMILES</label>
-          <input
-            id="smilesInput"
-            class="input"
-            type="text"
-            required
-            spellcheck="false"
-            value="CC(=O)OC1=CC=CC=C1C(=O)O"
-            placeholder="e.g., CC(=O)OC1=CC=CC=C1C(=O)O (Aspirin)"
-          />
-
-          <label class="label" for="explain-check" style="margin-top: 12px">
-            <input id="explain-check" type="checkbox" />
-            Include SHAP explanations (slower)
-          </label>
-
-          <button id="submitBtn" class="button primary" type="submit">Predict</button>
-        </form>
-
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </section>
-
-      <!-- RESULTS -->
-      <div id="resultsContainer" style="display: none">
-        <!-- ACTION BUTTONS -->
-        <div class="action-buttons">
-          <button id="viewReportBtn" class="button secondary">📋 View Detailed Report</button>
-          <button id="downloadReportBtn" class="button secondary">⬇️ Download Report</button>
-        </div>
-
-        <!-- RISK SUMMARY -->
-        <section class="card risk-summary">
-          <h2>Overall Risk Assessment</h2>
-          <div class="risk-box">
-            <div id="overallRisk" class="risk-label"></div>
-            <p id="riskExplanation" class="muted"></p>
-          </div>
-        </section>
-
-        <!-- ENDPOINT PREDICTIONS -->
-        <section class="card endpoints">
-          <h2>Per-Endpoint Predictions</h2>
-          <p class="desc">12 Tox21 assays with probability + risk level from the ensemble.</p>
-
-          <div id="endpointsList" class="endpoints-grid"></div>
-        </section>
-
-        <!-- MOLECULAR PROPERTIES -->
-        <section class="card properties">
-          <h2>Molecular Properties</h2>
-          <div id="propertiesList" class="properties-grid"></div>
-        </section>
-
-        <!-- STRUCTURAL ALERTS -->
-        <section id="alertsSection" class="card alerts" style="display: none">
-          <h2>Structural Alerts Detected</h2>
-          <div id="alertsList"></div>
-        </section>
-
-        <!-- EXPLANATIONS (if requested) -->
-        <section id="explanationsSection" class="card explanations" style="display: none">
-          <h2>Feature Importance</h2>
-          <p class="desc">Top contributing features (from SHAP values) for high-risk endpoints.</p>
-          <div id="explanationsList"></div>
-        </section>
-      </div>
-
-      <!-- FOOTER -->
-      <footer class="footer">
-        <span class="muted">Powered by XGBoost, LightGBM, and explainability (SHAP).</span>
-      </footer>
-    </main>
-
-    <!-- DETAILED REPORT MODAL -->
-    <div id="reportModal" class="modal" style="display: none">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2>Detailed Assessment Report</h2>
-          <button id="closeModalBtn" class="modal-close">✕</button>
-        </div>
-        <div id="reportContent" style="font-size: 13px; line-height: 1.6"></div>
-      </div>
-    </div>
-
-    <script src="app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

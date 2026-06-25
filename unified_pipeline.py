@@ -23,6 +23,12 @@ import importlib
 import math
 from functools import lru_cache
 
+# Fix Windows console encoding for Unicode
+if sys.stdout.encoding != 'utf-8':
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
 # PyTorch on Windows can hit an OpenMP duplicate-load crash depending on the
 # scientific stack and installed wheels. Setting this avoids intermittent
 # DLL initialization failures when importing torch.
@@ -55,16 +61,23 @@ try:
     import xgboost as xgb
     import lightgbm as lgb
     from sklearn.metrics import mean_absolute_error
-except ImportError as e:
+except (ImportError, OSError) as e:
     logger.error(f"Missing required package: {e}")
-    sys.exit(1)
+    Chem = None
+    Descriptors = None
+    AllChem = None
+    RDLogger = None
+    xgb = None
+    lgb = None
+    mean_absolute_error = None
 
 # Silence RDKit warning/info logs to keep reports clean.
 # Note: some RDKit builds don't treat 'rdApp.*' as a wildcard, so disable
 # the noisy channels explicitly.
 try:
-    RDLogger.DisableLog('rdApp.warning')
-    RDLogger.DisableLog('rdApp.info')
+    if RDLogger is not None:
+        RDLogger.DisableLog('rdApp.warning')
+        RDLogger.DisableLog('rdApp.info')
 except Exception:
     pass
 
